@@ -9,7 +9,7 @@ const started = Date.now()
 let out = ''
 const code = projects.length === 0 ? 0 : await new Promise((resolve) => {
   const child = spawn('npx', ['--no-install', 'nx', 'run-many', '--target=test:lib',
-    `--projects=${projects.join(',')}`, `--parallel=${process.env.DEMO_PARALLEL || 1}`,
+    `--projects=${projects.join(',')}`, `--parallel=${process.env.DEMO_PARALLEL || 2}`,
     '--skip-nx-cache', '--outputStyle=stream'],
     { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } })
   for (const s of ['stdout', 'stderr']) {

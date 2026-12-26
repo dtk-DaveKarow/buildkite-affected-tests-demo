@@ -35,6 +35,8 @@ Buildkite does not choose the tests here. The generator in [`.buildkite/demo/pla
 - Nx result caching and Nx Cloud are off. Every reported test ran.
 - `warm` means the pnpm download store is on a cache volume. Buildkite attaches volumes on a
   [best-effort basis](https://buildkite.com/docs/agent/buildkite-hosted/cache-volumes), so each job records a hit or miss.
+- Two packages run at once on every machine. One at a time left the machine underused and would have made the
+  one-machine arms look worse than they need to.
 - No automatic retries. Failed builds stay in the results.
 - A run fails if any selected package reports zero tests.
 
