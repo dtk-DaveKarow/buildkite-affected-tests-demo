@@ -1,0 +1,60 @@
+{
+ "number": 59,
+ "web_url": "https://buildkite.com/dave-karows-sandbox/affected-tests-demo/builds/59",
+ "message": "Check: broken vue-query, affected only",
+ "branch": "check/broken-vue-query",
+ "commit": "61f99f5967fb230a8aad846976daeae52ce0f078",
+ "state": "failed",
+ "created_at": "2026-12-26T18:12:44.095Z",
+ "finished_at": "2026-12-26T18:13:50.349Z",
+ "jobs": [
+  {
+   "id": "01a2b38e-1a34-45dc-882b-7fc51863f40f",
+   "name": ":pipeline: Start",
+   "state": "passed",
+   "exit_status": 0,
+   "started_at": "2026-12-26T18:12:50.239Z",
+   "finished_at": "2026-12-26T18:12:53.201Z"
+  },
+  {
+   "id": "01a2b38e-391a-4cf5-b79d-6e41cb0e2605",
+   "name": "Affected tests",
+   "state": "failed",
+   "exit_status": 1,
+   "started_at": "2026-12-26T18:13:01.223Z",
+   "finished_at": "2026-12-26T18:13:50.198Z"
+  }
+ ],
+ "metrics": [
+  {
+   "arm": "B",
+   "build": "59",
+   "branch": "check/broken-vue-query",
+   "commit": "61f99f5967fb230a8aad846976daeae52ce0f078",
+   "cacheRequested": "warm",
+   "cacheState": "hit",
+   "setupSeconds": 21,
+   "testSeconds": 24.381,
+   "exitCode": 130,
+   "projects": [
+    "@tanstack/vue-query",
+    "@tanstack/vue-query-devtools"
+   ],
+   "perPackage": {
+    "@tanstack/vue-query": {
+     "files": 32,
+     "tests": 427,
+     "failed": 49
+    },
+    "@tanstack/vue-query-devtools": {
+     "files": 0,
+     "tests": 0,
+     "failed": 0
+    }
+   },
+   "packagesWithoutTests": [
+    "@tanstack/vue-query-devtools"
+   ]
+  }
+ ]
+}

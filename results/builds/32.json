@@ -1,0 +1,100 @@
+{
+ "number": 32,
+ "web_url": "https://buildkite.com/dave-karows-sandbox/affected-tests-demo/builds/32",
+ "message": "Measured 24/50 round 3: D warm",
+ "state": "passed",
+ "branch": "change/query-devtools",
+ "commit": "132ad761cea85140665d43c25e3074b30c4ae8a7",
+ "created_at": "2026-12-26T17:06:24.594Z",
+ "finished_at": "2026-12-26T17:07:50.182Z",
+ "env": {
+  "DEMO_ARM": "D",
+  "DEMO_CACHE": "warm"
+ },
+ "jobs": [
+  {
+   "id": "01a2b351-6159-4b3f-a671-a5f76f8f0a5d",
+   "name": ":pipeline: Start",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "start",
+   "retried": false,
+   "created_at": "2026-12-26T17:06:24.722Z",
+   "scheduled_at": "2026-12-26T17:06:24.722Z",
+   "runnable_at": "2026-12-26T17:06:24.852Z",
+   "started_at": "2026-12-26T17:06:30.769Z",
+   "finished_at": "2026-12-26T17:06:33.746Z"
+  },
+  {
+   "id": "01a2b351-8045-432a-a57f-8d8928b24539",
+   "name": "Plan the split",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "plan",
+   "retried": false,
+   "created_at": "2026-12-26T17:06:32.639Z",
+   "scheduled_at": "2026-12-26T17:06:24.722Z",
+   "runnable_at": "2026-12-26T17:06:33.893Z",
+   "started_at": "2026-12-26T17:06:39.701Z",
+   "finished_at": "2026-12-26T17:06:58.174Z"
+  },
+  {
+   "id": "01a2b351-dfcf-4082-94cd-d22b12b1a9a4",
+   "name": "Tests 1 of 4 (1 package)",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "tests-1",
+   "retried": false,
+   "created_at": "2026-12-26T17:06:57.094Z",
+   "scheduled_at": "2026-12-26T17:06:24.722Z",
+   "runnable_at": "2026-12-26T17:06:58.333Z",
+   "started_at": "2026-12-26T17:07:04.063Z",
+   "finished_at": "2026-12-26T17:07:43.44Z"
+  },
+  {
+   "id": "01a2b351-dffd-47c7-8680-5612518afe5d",
+   "name": "Tests 2 of 4 (2 packages)",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "tests-2",
+   "retried": false,
+   "created_at": "2026-12-26T17:06:57.094Z",
+   "scheduled_at": "2026-12-26T17:06:24.722Z",
+   "runnable_at": "2026-12-26T17:06:58.333Z",
+   "started_at": "2026-12-26T17:07:04.507Z",
+   "finished_at": "2026-12-26T17:07:50.057Z"
+  },
+  {
+   "id": "01a2b351-e009-4c99-92d9-e8cb2e62a90f",
+   "name": "Tests 3 of 4 (2 packages)",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "tests-3",
+   "retried": false,
+   "created_at": "2026-12-26T17:06:57.094Z",
+   "scheduled_at": "2026-12-26T17:06:24.722Z",
+   "runnable_at": "2026-12-26T17:06:58.333Z",
+   "started_at": "2026-12-26T17:07:03.717Z",
+   "finished_at": "2026-12-26T17:07:45.789Z"
+  },
+  {
+   "id": "01a2b351-e015-4403-9cfb-1454e6aa8c0f",
+   "name": "Tests 4 of 4 (2 packages)",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "tests-4",
+   "retried": false,
+   "created_at": "2026-12-26T17:06:57.094Z",
+   "scheduled_at": "2026-12-26T17:06:24.722Z",
+   "runnable_at": "2026-12-26T17:06:58.333Z",
+   "started_at": "2026-12-26T17:07:04.578Z",
+   "finished_at": "2026-12-26T17:07:40.864Z"
+  }
+ ]
+}

@@ -53,4 +53,47 @@ Create a Buildkite pipeline that uses `.buildkite/pipeline.yml`, then start a bu
 
 ## Results
 
-Not measured yet.
+Measured December 26, 2026: 50 builds, five per setup, one build at a time, setups interleaved. All 50 passed.
+Eight earlier pilot builds were discarded. Times run from build creation to finish and include queueing.
+
+| Tests run | Split? | Cache | Median time (range) | Median machine use | Test executions |
+|---|---|---|---|---|---|
+| All 27 packages (A) | No | Warm | 207 s (204–217) | 6.4 vCPU min | 8,081 |
+| All 27 packages (C) | Up to 4 | Warm | 125 s (122–177) | 11.0 vCPU min | 8,081 |
+| `vue-query` change, 2 packages (B) | No | Warm | 78 s (78–88) | 2.2 vCPU min | 1,310 |
+| `vue-query` change (D) | 2 | Warm | 96 s (94–102) | 3.6 vCPU min | 1,310 |
+| `query-devtools` change, 7 packages (B) | No | Warm | 86 s (84–91) | 2.5 vCPU min | 642 |
+| `query-devtools` change (D) | 4 | Warm | 91 s (85–93) | 6.5 vCPU min | 642 |
+| `query-core` change, 24 packages (B) | No | Warm | 197 s (192–209) | 6.1 vCPU min | 6,308 |
+| `query-core` change (D) | 4 | Warm | 136 s (124–205) | 10.9 vCPU min | 6,308 |
+| All 27 packages (A) | No | Cold | 204 s (202–206) | 6.4 vCPU min | 8,081 |
+| `vue-query` change (D) | 2 | Cold | 101 s (98–104) | 3.9 vCPU min | 1,310 |
+
+Machine use is job run time times 2 vCPUs, not a billed figure.
+
+### What this shows
+
+- Selecting tests cut the small change from 207 s to 78 s, and the medium change to 86 s. **Nx earns that.**
+- Splitting cut the full suite from 207 s to 125 s and the wide change from 197 s to 136 s, using over 70% more machine
+  time. **Buildkite's dynamic pipelines earn the orchestration; the extra machines do the work.**
+- Splitting made the small and medium changes slower. Planning and repeated setup cost more than they saved.
+- On the wide change, selection alone saved about 5%.
+- The dependency cache made no useful difference. All 90 warm test jobs hit the cache.
+
+### Slow runs, kept in the results
+
+- [#38](https://buildkite.com/dave-karows-sandbox/affected-tests-demo/builds/38) (D, `query-core`, 205 s): cloning this repo took 68 s instead of under 1 s.
+- [#50](https://buildkite.com/dave-karows-sandbox/affected-tests-demo/builds/50) (C, 177 s): one job spent about 71 s in pnpm's lockfile check, despite a cache hit.
+
+### Checks
+
+- [#59](https://buildkite.com/dave-karows-sandbox/affected-tests-demo/builds/59): with `vue-query` broken on purpose, the affected-only run failed, as it should, with 49 failed test executions.
+- [#60](https://buildkite.com/dave-karows-sandbox/affected-tests-demo/builds/60): a path rule on each package's own folder ran `vue-query` but skipped `vue-query-devtools`, which depends on it. Nx selected both. A hand-written rule could list the dependency too, but someone has to maintain it.
+
+### Limits
+
+- One repository, one machine size, five runs per setup. This gives a direction, not statistical proof.
+- The split is a simple one based on earlier timings, and it was uneven on the wide change. A better split would likely help D.
+- Other CI vendors were not tested.
+- The Buildkite pipeline is private, so build links may not open for you. The data behind the table is in [`results/`](../results).
+  Reproduce it with `node .buildkite/demo/summarize.mjs results/`.

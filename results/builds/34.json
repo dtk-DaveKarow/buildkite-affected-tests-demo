@@ -1,0 +1,72 @@
+{
+ "number": 34,
+ "web_url": "https://buildkite.com/dave-karows-sandbox/affected-tests-demo/builds/34",
+ "message": "Measured 26/50 round 3: D warm",
+ "state": "passed",
+ "branch": "change/vue-query",
+ "commit": "28082a967eff39b0bbc83d74ffc4e0f5c54e027c",
+ "created_at": "2026-12-26T17:11:28.735Z",
+ "finished_at": "2026-12-26T17:13:10.803Z",
+ "env": {
+  "DEMO_ARM": "D",
+  "DEMO_CACHE": "warm"
+ },
+ "jobs": [
+  {
+   "id": "01a2b356-056f-4a10-8e8f-a983b69b2cb7",
+   "name": ":pipeline: Start",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "start",
+   "retried": false,
+   "created_at": "2026-12-26T17:11:28.872Z",
+   "scheduled_at": "2026-12-26T17:11:28.872Z",
+   "runnable_at": "2026-12-26T17:11:29.271Z",
+   "started_at": "2026-12-26T17:11:34.703Z",
+   "finished_at": "2026-12-26T17:11:37.99Z"
+  },
+  {
+   "id": "01a2b356-24c7-457c-898c-71411e7959bd",
+   "name": "Plan the split",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "plan",
+   "retried": false,
+   "created_at": "2026-12-26T17:11:36.896Z",
+   "scheduled_at": "2026-12-26T17:11:28.872Z",
+   "runnable_at": "2026-12-26T17:11:38.136Z",
+   "started_at": "2026-12-26T17:11:44.809Z",
+   "finished_at": "2026-12-26T17:12:04.064Z"
+  },
+  {
+   "id": "01a2b356-8aa7-48d5-85f4-c55315f3faf3",
+   "name": "Tests 1 of 2 (1 package)",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "tests-1",
+   "retried": false,
+   "created_at": "2026-12-26T17:12:02.976Z",
+   "scheduled_at": "2026-12-26T17:11:28.872Z",
+   "runnable_at": "2026-12-26T17:12:04.216Z",
+   "started_at": "2026-12-26T17:12:10.434Z",
+   "finished_at": "2026-12-26T17:13:10.654Z"
+  },
+  {
+   "id": "01a2b356-8aca-4d51-82b9-13f229469f55",
+   "name": "Tests 2 of 2 (1 package)",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "tests-2",
+   "retried": false,
+   "created_at": "2026-12-26T17:12:02.976Z",
+   "scheduled_at": "2026-12-26T17:11:28.872Z",
+   "runnable_at": "2026-12-26T17:12:04.216Z",
+   "started_at": "2026-12-26T17:12:10.104Z",
+   "finished_at": "2026-12-26T17:12:41.414Z"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "number": 46,
+ "web_url": "https://buildkite.com/dave-karows-sandbox/affected-tests-demo/builds/46",
+ "message": "Measured 38/50 round 4: A cold",
+ "state": "passed",
+ "branch": "change/vue-query",
+ "commit": "28082a967eff39b0bbc83d74ffc4e0f5c54e027c",
+ "created_at": "2026-12-26T17:41:11.368Z",
+ "finished_at": "2026-12-26T17:44:33.663Z",
+ "env": {
+  "DEMO_ARM": "A",
+  "DEMO_CACHE": "cold"
+ },
+ "jobs": [
+  {
+   "id": "01a2b371-38c9-4a26-b680-81d0b9c7df1d",
+   "name": ":pipeline: Start",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "start",
+   "retried": false,
+   "created_at": "2026-12-26T17:41:11.491Z",
+   "scheduled_at": "2026-12-26T17:41:11.491Z",
+   "runnable_at": "2026-12-26T17:41:11.659Z",
+   "started_at": "2026-12-26T17:41:17.702Z",
+   "finished_at": "2026-12-26T17:41:20.691Z"
+  },
+  {
+   "id": "01a2b371-587d-4c92-b8c5-1cac8e21a171",
+   "name": "All tests",
+   "type": "script",
+   "state": "passed",
+   "exit_status": 0,
+   "step_key": "tests",
+   "retried": false,
+   "created_at": "2026-12-26T17:41:19.605Z",
+   "scheduled_at": "2026-12-26T17:41:11.491Z",
+   "runnable_at": "2026-12-26T17:41:20.808Z",
+   "started_at": "2026-12-26T17:41:26.765Z",
+   "finished_at": "2026-12-26T17:44:33.549Z"
+  }
+ ]
+}
