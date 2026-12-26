@@ -161,3 +161,5 @@ export type {
   NotifyEventType,
   NotifyEvent,
 } from './types'
+
+// Demo change: comment only, no behavior change.
