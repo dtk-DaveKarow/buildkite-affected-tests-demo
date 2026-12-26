@@ -29,7 +29,7 @@ export function updateState(
   update: Record<string, any>,
 ): void {
   Object.keys(state).forEach((key) => {
-    state[key] = update[key]
+    state[key] = undefined // Demo: broken on purpose
   })
 }
 
