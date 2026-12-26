@@ -8,6 +8,7 @@ if [ "${DEMO_CACHE:-cold}" = "warm" ]; then
 else
   state=off
   export DEMO_STORE=/tmp/cold-pnpm-store
+  rm -rf "$DEMO_STORE"
 fi
 npm install --global --silent pnpm@12.18.0
 pnpm install --frozen-lockfile --store-dir "$DEMO_STORE" "$@" 2>&1 | tee /tmp/install.log

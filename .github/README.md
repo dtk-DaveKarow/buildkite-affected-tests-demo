@@ -38,7 +38,13 @@ Buildkite does not choose the tests here. The generator in [`.buildkite/demo/pla
 - Two packages run at once on every machine. One at a time left the machine underused and would have made the
   one-machine arms look worse than they need to.
 - No automatic retries. Failed builds stay in the results.
+- Test counts are test executions. `vue-query` runs its suite three times, once per supported Vue version.
 - A run fails if any selected package reports zero tests.
+
+## Checks outside the timings
+
+- `check/broken-vue-query` breaks `vue-query` on purpose. An affected-only run should fail.
+- `.buildkite/if-changed.yml` applies a plain path rule, to compare its choice with Nx's.
 
 ## Run it
 

@@ -39,4 +39,5 @@ if (code === 0 && empty.length) {
   console.error(`Passed, but these packages reported no tests: ${empty.join(', ')}`)
   process.exit(2)
 }
-process.exit(code)
+// Nx can return 130 when a test fails, which looks like a cancelled job. The raw code is in the metrics file.
+process.exit(code === 0 ? 0 : 1)

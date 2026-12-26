@@ -32,6 +32,6 @@ function steps() {
   if (!projects.length) return [{ label: 'No affected packages', command: 'echo "Nx found nothing to test"', agents: { queue: 'linux-small' } }]
   const weights = JSON.parse(readFileSync(new URL('./weights.json', import.meta.url)))
   return split(projects, weights, 4).map((g, i, all) =>
-    test(`Tests ${i + 1} of ${all.length} (${g.projects.length} packages)`, `tests-${i + 1}`, g.projects.join(',')))
+    test(`Tests ${i + 1} of ${all.length} (${g.projects.length} ${g.projects.length === 1 ? 'package' : 'packages'})`, `tests-${i + 1}`, g.projects.join(',')))
 }
 console.log(JSON.stringify({ steps: steps() }, null, 2))
