@@ -12,3 +12,5 @@ export {
   TanstackQueryDevtoolsPanel,
   type TanstackQueryDevtoolsPanelConfig,
 } from './TanstackQueryDevtoolsPanel'
+
+// Demo change: comment only, no behavior change.
