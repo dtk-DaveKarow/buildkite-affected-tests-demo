@@ -74,7 +74,7 @@ Machine use is job run time times 2 vCPUs, not a billed figure.
 ### What this shows
 
 - Selecting tests cut the small change from 207 s to 78 s, and the medium change to 86 s. **Nx earns that.**
-- Splitting cut the full suite from 207 s to 125 s and the wide change from 197 s to 136 s, using over 70% more machine
+- Splitting cut the full suite from 207 s to 125 s and the wide change from 197 s to 136 s, using 70–77% more machine
   time. **Buildkite's dynamic pipelines earn the orchestration; the extra machines do the work.**
 - Splitting made the small and medium changes slower. Planning and repeated setup cost more than they saved.
 - On the wide change, selection alone saved about 5%.
