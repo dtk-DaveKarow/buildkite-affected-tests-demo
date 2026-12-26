@@ -1,0 +1,71 @@
+{
+  "name": "@tanstack/angular-query-persist-client",
+  "version": "5.108.10",
+  "description": "Angular bindings to work with persisters in TanStack/angular-query",
+  "author": "Omer Gronich",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanStack/query.git",
+    "directory": "packages/angular-query-persist-client"
+  },
+  "homepage": "https://tanstack.com/query",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/tannerlinsley"
+  },
+  "scripts": {
+    "clean": "premove ./build ./coverage ./dist-ts ./.cache/test-types",
+    "compile": "tsc --project tsconfig.json",
+    "test:types": "npm-run-all --serial test:types:*",
+    "test:types:tscurrent": "tsc --project tsconfig.json --outDir .cache/test-types/tscurrent --tsBuildInfoFile .cache/test-types/tscurrent.tsbuildinfo",
+    "test:lib": "vitest",
+    "test:lib:dev": "pnpm run test:lib --watch",
+    "test:build": "publint --strict && attw --pack",
+    "build": "pnpm build:tsdown",
+    "build:tsdown": "tsdown --tsconfig tsconfig.prod.json",
+    "test:oxlint": "oxlint ./src"
+  },
+  "type": "module",
+  "types": "build/index.d.ts",
+  "module": "build/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "default": "./build/index.mjs"
+    },
+    "./package.json": {
+      "default": "./package.json"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "build",
+    "src",
+    "!src/__tests__"
+  ],
+  "dependencies": {
+    "@tanstack/query-persist-client-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "catalog:",
+    "@angular/common": "catalog:",
+    "@angular/compiler": "catalog:",
+    "@angular/core": "catalog:",
+    "@angular/platform-browser": "catalog:",
+    "@angular/router": "catalog:",
+    "@oxc-project/runtime": "^0.151.0",
+    "@tanstack/angular-query": "workspace:*",
+    "@tanstack/query-test-utils": "workspace:*",
+    "@testing-library/angular": "catalog:",
+    "@testing-library/dom": "^10.4.0",
+    "npm-run-all2": "^9.0.3",
+    "typescript": "catalog:",
+    "zone.js": "^0.16.0"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=20.1.0",
+    "@angular/core": ">=20.1.0",
+    "@tanstack/angular-query": "workspace:^"
+  }
+}
