@@ -1,0 +1,11 @@
+# Check: what a plain path rule selects. Compare with Nx on the change/vue-query branch.
+# Commands only print a line; nothing is tested or timed here.
+agents:
+  queue: linux-small
+steps:
+  - label: "vue-query"
+    command: echo "path rule selected vue-query"
+    if_changed: "packages/vue-query/**"
+  - label: "vue-query-devtools"
+    command: echo "path rule selected vue-query-devtools"
+    if_changed: "packages/vue-query-devtools/**"

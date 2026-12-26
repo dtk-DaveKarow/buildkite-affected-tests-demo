@@ -1,0 +1,10 @@
+# Entry point. Set these on each build:
+#   DEMO_ARM    A full/one machine | B affected/one machine | C full/split | D affected/split
+#   DEMO_CACHE  warm | cold
+steps:
+  - label: ":pipeline: Start"
+    key: start
+    command: bash .buildkite/demo/upload.sh start
+    agents:
+      queue: linux-small
+    timeout_in_minutes: 5

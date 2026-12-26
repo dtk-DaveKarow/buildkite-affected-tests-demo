@@ -52,3 +52,8 @@ temp
 
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# demo output
+metrics
+pipeline-start.json
+pipeline-split.json
